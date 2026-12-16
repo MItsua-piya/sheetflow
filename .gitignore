@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.terraform/
+*.tfstate
+*.tfstate.*
+private.auto.tfvars
+infra/build/
+.env
+sample-sheets/
+.DS_Store

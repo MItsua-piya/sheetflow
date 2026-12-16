@@ -1,0 +1,9 @@
+# Copy to backend.tf to keep the Terraform state in S3, so GitHub Actions can deploy.
+# The bucket and region are passed to "terraform init". See "Deploy from GitHub" in the README.
+terraform {
+  backend "s3" {
+    key          = "sheetflow/terraform.tfstate"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

@@ -1,0 +1,423 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* An exam desk: white sheets, blue-black ink, and red only where an examiner would use it. */
+:root {
+  --desk: #d9e2e4;
+  --paper: #ffffff;
+  --ink: #1b2a5e;
+  --ink-soft: #51608a;
+  --rule: #b9cbe0;
+  --red: #c4122f;
+  --flag: #f2b632;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+main {
+  padding: 1rem clamp(1rem, 4vw, 3rem) 5rem;
+}
+.heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--ink);
+}
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+}
+.secondary {
+  background: var(--paper);
+}
+.quiet {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice {
+  background: var(--paper);
+  border-left: 6px solid var(--red);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.5rem;
+  max-width: 46rem;
+}
+.note {
+  color: var(--ink-soft);
+}
+
+/* Setup */
+#setup {
+  max-width: 46rem;
+  display: grid;
+  gap: 2rem;
+}
+#setup section {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+}
+#setup .heading-row {
+  width: 100%;
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+.field span {
+  font-weight: 600;
+}
+input,
+textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+}
+textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+#questions {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  counter-reset: question;
+}
+.question {
+  counter-increment: question;
+  background: var(--paper);
+  padding: 1rem 1rem 1rem 1.6rem;
+  border-left: 2px solid var(--red);
+  display: grid;
+  gap: 0.8rem;
+}
+.question > .field:first-child span::after {
+  content: " " counter(question);
+}
+.question [name="model_answer"] {
+  min-height: 7.5rem;
+}
+.question .marks {
+  width: 7rem;
+}
+.drop {
+  width: 100%;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.8rem 1.5rem;
+  background: var(--paper);
+  border: 2px dashed var(--ink-soft);
+  cursor: pointer;
+}
+.drop.over,
+.drop:hover {
+  border-color: var(--ink);
+  border-style: solid;
+}
+.drop:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.drop input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.drop span {
+  color: var(--ink-soft);
+}
+#start {
+  justify-self: start;
+  padding: 0.75rem 1.6rem;
+  font-size: 1.1rem;
+}
+
+/* Batch */
+.summary {
+  font-size: 1.25rem;
+  margin-top: 0.4rem;
+}
+#timing {
+  color: var(--ink-soft);
+  min-height: 1.5em;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.4rem 0;
+}
+select {
+  background: var(--paper);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+}
+
+/* Each student is a small ruled answer sheet, and the mark lands on it in red pen. */
+#sheets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr));
+  gap: 0.9rem;
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0.3rem 0.35rem 0.35rem 1.15rem;
+  border: 0;
+  border-radius: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  background:
+    linear-gradient(to right, transparent 0.85rem, #e9a5b0 0.85rem calc(0.85rem + 1px), transparent 0),
+    repeating-linear-gradient(transparent 0 calc(0.8rem - 1px), var(--rule) calc(0.8rem - 1px) 0.8rem),
+    var(--paper);
+  box-shadow: 0 1px 2px rgb(27 42 94 / 0.35);
+}
+.sheet .file {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  background: var(--paper);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sheet .state {
+  font-size: 0.8rem;
+  background: var(--paper);
+  align-self: flex-start;
+  padding: 0 0.2rem;
+}
+.sheet.WAITING {
+  box-shadow: none;
+  opacity: 0.6;
+}
+.sheet.PROCESSING {
+  outline: 2px solid var(--ink);
+}
+.sheet.GRADED .state {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--red);
+  background: none;
+  align-self: center;
+  margin: auto;
+  transform: rotate(-8deg);
+}
+.sheet.just-graded .state {
+  animation: mark 0.35s ease-out;
+}
+@keyframes mark {
+  from {
+    transform: rotate(-20deg) scale(1.7);
+    opacity: 0;
+  }
+}
+.sheet.FAILED {
+  outline: 2px solid var(--red);
+}
+.sheet.FAILED .state {
+  color: var(--red);
+  font-weight: 700;
+}
+.sheet.review::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border: 0.75rem solid var(--flag);
+  border-top-color: transparent;
+  border-left-color: transparent;
+}
+
+/* Dialogs */
+dialog {
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  padding: 1.5rem;
+  width: min(72rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+}
+dialog::backdrop {
+  background: rgb(27 42 94 / 0.55);
+}
+#token-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+}
+#token-form {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+#token-form .field {
+  width: 100%;
+}
+.detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+#scan img,
+#scan iframe {
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+#scan iframe {
+  height: 70vh;
+}
+#answers {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
+}
+.answer {
+  display: grid;
+  gap: 0.4rem;
+  overflow-wrap: anywhere;
+}
+.answer-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 650;
+}
+.answer-head .given {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--red);
+  white-space: nowrap;
+}
+.answer blockquote {
+  margin: 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--rule);
+  white-space: pre-wrap;
+}
+.check {
+  justify-self: start;
+  background: var(--flag);
+  padding: 0 0.5rem;
+}
+
+@media (max-width: 44rem) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+  #sheets {
+    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    gap: 0.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet.just-graded .state {
+    animation: none;
+  }
+}

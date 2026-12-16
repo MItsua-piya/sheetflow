@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SheetFlow</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill='%23fff' stroke='%231b2a5e' stroke-width='2' d='M1 1h22v30H1z'/%3E%3Cpath stroke='%23c4122f' stroke-width='3' fill='none' d='m6 17 4 5 9-13'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="#">SheetFlow</a>
+      <button id="change-token" class="quiet" type="button">Change access token</button>
+    </header>
+
+    <main>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <form id="setup" hidden>
+        <h1>Grade a batch of answer sheets</h1>
+
+        <label class="field">
+          <span>Batch name</span>
+          <input id="batch-name" maxlength="120" required placeholder="Operating Systems, unit test 2" />
+        </label>
+
+        <section>
+          <div class="heading-row">
+            <h2>Marking scheme</h2>
+            <button id="load-example" class="quiet" type="button">Use example questions</button>
+          </div>
+          <ol id="questions"></ol>
+          <button id="add-question" class="secondary" type="button">Add question</button>
+        </section>
+
+        <section>
+          <h2>Answer sheets</h2>
+          <label id="drop" class="drop">
+            <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" />
+            <strong id="file-count">Choose files or drop them here</strong>
+            <span>One JPG, PNG, WebP or PDF per student. Up to 200 files of 10 MB each.</span>
+          </label>
+        </section>
+
+        <button id="start" class="primary" type="submit">Grade sheets</button>
+      </form>
+
+      <section id="batch" hidden>
+        <div class="heading-row">
+          <h1 id="title"></h1>
+          <a class="quiet" href="#">Grade another batch</a>
+        </div>
+        <p id="summary" class="summary" aria-live="polite"></p>
+        <p id="timing"></p>
+        <p id="mock-note" class="note" hidden>
+          These marks are made up. The mock grader is on, so no sheet was read.
+        </p>
+        <div class="tools">
+          <label>
+            Show
+            <select id="filter">
+              <option value="all">all sheets</option>
+              <option value="review">sheets to check by hand</option>
+              <option value="FAILED">failed sheets</option>
+            </select>
+          </label>
+          <button id="retry" class="secondary" type="button" hidden></button>
+          <button id="export" class="secondary" type="button">Download marks (CSV)</button>
+        </div>
+        <ul id="sheets"></ul>
+        <p id="empty" class="note" hidden>No sheets match this filter.</p>
+      </section>
+    </main>
+
+    <dialog id="detail" aria-labelledby="detail-title">
+      <div class="heading-row">
+        <h2 id="detail-title"></h2>
+        <button id="close-detail" class="quiet" type="button">Close</button>
+      </div>
+      <div class="detail-body">
+        <div id="scan"></div>
+        <div id="answers"></div>
+      </div>
+    </dialog>
+
+    <dialog id="token-dialog" aria-labelledby="token-title">
+      <form id="token-form" method="dialog">
+        <h2 id="token-title">Enter your access token</h2>
+        <p>The setup script printed it. It is saved in this browser only.</p>
+        <label class="field">
+          <span>Access token</span>
+          <input id="token" type="password" autocomplete="off" required />
+        </label>
+        <button class="primary" type="submit">Save token</button>
+      </form>
+    </dialog>
+  </body>
+</html>
